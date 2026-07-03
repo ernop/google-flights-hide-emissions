@@ -1,0 +1,12 @@
+{
+  "summary": {
+    "en-US": "Hide CO2 and emissions information on Google Flights."
+  },
+  "categories": [
+    "other"
+  ],
+  "version": {
+    "license": "MIT",
+    "approval_notes": "This extension runs only on Google Flights search pages and hides UI elements that mention CO2 or emissions. It does not collect, transmit, or store user data."
+  }
+}

@@ -1,0 +1,15 @@
+# build artifacts
+dist/
+*.xpi
+*.zip
+# web-ext upload state
+.amo-upload-uuid
+# credentials (never commit)
+*.local
+amo-credentials.local
+# python / node / os cruft
+__pycache__/
+*.pyc
+node_modules/
+.DS_Store
+Thumbs.db
