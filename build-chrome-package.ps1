@@ -32,7 +32,7 @@ if (Test-Path $stagingDir) {
 New-Item -ItemType Directory -Path $stagingDir | Out-Null
 
 Get-ChildItem -Path $ExtensionDir -Force | Where-Object {
-    $_.Name -notin @("dist", "amo-credentials.local")
+    $_.Name -notin @("dist", "node_modules", "scripts", ".git", "amo-credentials.local", "amo-metadata.json", "package.json", "package-lock.json", "README.md", "AGENTS.md", "build-and-submit-listed.ps1", "build-chrome-package.ps1")
 } | ForEach-Object {
     Copy-Item $_.FullName $stagingDir -Recurse -Force
 }

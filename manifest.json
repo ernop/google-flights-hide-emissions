@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Google Flights Hide Emissions",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Removes CO2 and emissions mentions from Google Flights.",
   "browser_specific_settings": {
     "gecko": {
@@ -16,13 +16,13 @@
   "content_scripts": [
     {
       "matches": [
-        "https://www.google.com/travel/flights/*",
-        "https://google.com/travel/flights/*"
+        "https://www.google.com/travel/flights*",
+        "https://google.com/travel/flights*"
       ],
       "js": [
         "content.js"
       ],
-      "run_at": "document_idle"
+      "run_at": "document_end"
     }
   ]
 }

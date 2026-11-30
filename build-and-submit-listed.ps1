@@ -107,7 +107,12 @@ try {
         --api-key="$($credentials.ApiKey)" `
         --api-secret="$($credentials.ApiSecret)" `
         --ignore-files="amo-credentials.local" `
+        --ignore-files="amo-metadata.json" `
         --ignore-files="dist" `
+        --ignore-files="node_modules" `
+        --ignore-files="scripts" `
+        --ignore-files="package.json" `
+        --ignore-files="package-lock.json" `
         --ignore-files="*.md" `
         --ignore-files="*.ps1"
 

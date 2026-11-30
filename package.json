@@ -1,0 +1,14 @@
+{
+  "name": "google-flights-hide-emissions",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Browser extension that removes CO2, emissions, and contrail UI from Google Flights.",
+  "scripts": {
+    "lint": "web-ext lint --source-dir . --ignore-files README.md AGENTS.md package.json package-lock.json amo-metadata.json amo-credentials.local build-and-submit-listed.ps1 build-chrome-package.ps1 scripts scripts/** dist dist/** node_modules node_modules/**",
+    "verify:live": "node scripts/verify-live.mjs",
+    "release:firefox": "bash scripts/release-firefox.sh"
+  },
+  "devDependencies": {
+    "web-ext": "^10.6.0"
+  }
+}

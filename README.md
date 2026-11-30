@@ -4,27 +4,35 @@ Tiny Chrome/Firefox extension that removes CO2 and emissions mentions from Googl
 
 ## What it does
 
-- Hides the `Emissions` filter chip.
-- Hides result sub-sections that mention `CO2`, `CO₂`, `CO2e`, or `emissions`.
-- Re-runs automatically as Google Flights updates the page dynamically.
+- Hides the `Emissions` filter chip (without leaving a gap) and the `Emissions` section in `All filters`.
+- Hides the `Emissions` sort option in the sort menu.
+- Hides the CO2/emissions column in search results and on the `Selected flights` booking/checkout page so the remaining columns use the full row width.
+- Hides `Emissions estimate` and `Contrail warming potential` in expanded flight details.
+- Matches `/travel/flights` (with or without a trailing slash or query string) and updates dynamically across SPA navigation.
 
 ## Load locally in Chrome
 
 1. Open `chrome://extensions`
 2. Enable `Developer mode`
 3. Click `Load unpacked`
-4. Select `browser/google-flights-hide-emissions`
+4. Select this folder
 
 ## Load locally in Firefox
 
 1. Open `about:debugging#/runtime/this-firefox`
 2. Click `Load Temporary Add-on...`
-3. Select `browser/google-flights-hide-emissions/manifest.json`
+3. Select `manifest.json` in this folder
 
-## Notes
+## Verify & Release on Linux (Firefox)
 
-- This first pass uses text matching plus container heuristics, because Google Flights uses dynamic markup.
-- If Google changes the layout, we can tighten the selectors after you test it on your page.
+```bash
+npm install
+npm run lint
+npm run verify:live
+npm run release:firefox
+```
+
+`npm run release:firefox` signs the extension unlisted on AMO using `amo-credentials.local` and opens the signed `.xpi` in Firefox so Firefox's install prompt adds it to the running profile with host permissions enabled.
 
 ## Firefox Public Submission
 
