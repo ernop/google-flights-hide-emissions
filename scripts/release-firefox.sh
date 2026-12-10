@@ -20,7 +20,7 @@ fi
 
 if [[ ! -f "$credentials" ]]; then
   echo "AMO credentials not found at $credentials" >&2
-  echo "Symlink or copy ~/proj/mybrowser/amo-credentials.local; never mint a new key." >&2
+  echo "Create or symlink ./amo-credentials.local with AMO_JWT_ISSUER and AMO_JWT_SECRET (see README.md)." >&2
   exit 1
 fi
 

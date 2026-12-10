@@ -29,8 +29,9 @@ npm run verify:live -- dist/google-flights-hide-emissions.xpi
 ```
 
 Release to PC's live Firefox profile:
-1. Ensure `./amo-credentials.local` points to `~/proj/mybrowser/amo-credentials.local`
-   (never mint a new AMO key while any machine has a working copy).
+1. Ensure `./amo-credentials.local` exists (containing `AMO_JWT_ISSUER` and
+   `AMO_JWT_SECRET`, gitignored; never mint a new key while another machine has
+   a working copy).
 2. Bump `"version"` in `manifest.json` and `package.json` (AMO rejects version reuse).
 3. Run `npm run release:firefox` (`scripts/release-firefox.sh`), which signs
    unlisted on AMO under `google-flights-hide-emissions@local.extension` and
